@@ -10,15 +10,16 @@ import l5 from "../../assets/l5.png";
 import chair1 from "../../assets/redChair.png";
 import chair2 from "../../assets/whiteChair.png";
 import "./Home.css";
+import Slider from '../Slider'
 
 const images = [img, img1, img2];
-
 const logoImages = [l1, l2, l3, l4, l5, l1, l2, l3, l4, l5];
 
 const Home = () => {
     const [currentIndex, setCurrentIndex] = useState(0);
+    const [active, setActive] = useState("Best Deals");
 
-    // Auto slide every 3s
+    // Auto slide every 7s
     useEffect(() => {
         const interval = setInterval(() => {
             setCurrentIndex((prev) => (prev + 1) % images.length);
@@ -29,9 +30,7 @@ const Home = () => {
     // Get left, center, right indexes
     const getIndexes = () => {
         const left = (currentIndex - 1 + images.length) % images.length;
-
         const right = (currentIndex + 1) % images.length;
-
         return { left, center: currentIndex, right };
     };
 
@@ -78,8 +77,7 @@ const Home = () => {
                             onClick={() => setCurrentIndex(index)}
                             className={`w-6 h-2 rounded-full 
                             transition-colors duration-700
-                            ${index === center ? "bg-black" : "bg-gray-400"}`
-                            }
+                            ${index === center ? "bg-black" : "bg-gray-400"}`}
                         />
                     ))}
                 </div>
@@ -137,13 +135,15 @@ const Home = () => {
                         </p>
                     </div>
                 </div>
-
             </section>
 
             <section className="px-10 mt-30">
                 <div>
                     <strong className="text-[25px] md:text-4xl select-none">Why Choose Us</strong>
-                    <p className="text-[10px] md:text-[12px]  mt-3 mb-15">Lorem ipsum dolor sit amet consectetur, adipisicing elit. <br />In autem itaque, consectetur alias dolorem modi quae debitis possimus</p>
+                    <p className="text-[10px] md:text-[12px]  mt-3 mb-15">
+                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. <br />
+                        In autem itaque, consectetur alias dolorem modi quae debitis possimus
+                    </p>
                 </div>
 
                 {/* first section */}
@@ -159,7 +159,7 @@ const Home = () => {
                 </div>
 
                 {/* second section */}
-                <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-10 mb-9">
+                <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-10  mb-9">
                     <p className="text-[10px] md:text-[12px] leading-relaxed text-center md:text-left order-2 md:order-1">
                         <strong className="text-2xl">LuxeSeat Elite</strong>
                         <br />
@@ -167,12 +167,44 @@ const Home = () => {
                         contemporary interiors, while its supportive cushioning and high-quality materials provide long-lasting
                         relaxation. Whether for work or leisure, the LuxeSeat Elite elevates your seating experience.
                     </p>
-                    <img src={chair2} alt="chair" className="w-[550px] mx-auto md:mx-0 order-1 md:order-2" />
+                    <img src={chair2} alt="chair" className="w-[650px] mx-auto md:mx-0 order-1 md:order-2" />
+                </div>
+            </section>
+
+            {/* ✅ Button Section */}
+            <section className="px-10 mt-30">
+                <div className="">
+                    <h2 className="text-4xl mb-3">Our Featured Products</h2>
+                    <p className="text-[12px] mb-9">
+                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Modi nemo, eos, quam esse, <br />
+                        doloremque iusto corrupti perspiciatis sit ex velit eum culpa animi pariatur voluptatem vel dolores explicabo error quae.
+                    </p>
                 </div>
 
-            </section >
+                <div className="w-70 h-15 rounded-sm bg-gray-500 flex flex-row items-center justify-center gap-6 p-2 mb-5">
+                    <h1
+                        onClick={() => setActive("Best Deals")}
+                        className={`cursor-pointer p-2 rounded-sm transition-colors duration-200 ${active === "Best Deals" ? "bg-orange-500 text-white" : "bg-white"
+                            }`}
+                    >
+                        Best Deals
+                    </h1>
+
+                    <span className="text-white">|</span>
+
+                    <h1
+                        onClick={() => setActive("Most Popular")}
+                        className={`cursor-pointer p-2 rounded-sm transition-colors duration-200 ${active === "Most Popular" ? "bg-orange-500 text-white" : "bg-white"
+                            }`}
+                    >
+                        Most Popular
+                    </h1>
+                </div>
+
+               <Slider/>
+            </section>
         </>
     );
 };
 
-export default Home; 
+export default Home;
